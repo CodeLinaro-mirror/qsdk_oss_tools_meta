@@ -1,7 +1,4 @@
 set imgaddr ${fileaddr}
-set bootargs-3.14 'console=ttyMSM0,115200'
-set bootcmd 'set bootargs ${bootargs-3.14} && nand read 0x44000000 0x01340000 0x04000000 && bootm'
-save
 
 # SBL1
 ipq_nand sbl
@@ -24,32 +21,32 @@ nand write $fileaddr 0x00180000 0x00140000 || exit 1
 # DDRCONFIG
 ipq_nand sbl
 imxtract $imgaddr DDRCONFIG || exit 1
-nand erase 0x00540000 0x00120000 || exit 1
-nand write $fileaddr 0x00540000 0x00120000 || exit 1
+nand erase 0x004e0000 0x00120000 || exit 1
+nand write $fileaddr 0x004e0000 0x00120000 || exit 1
 
 # SSD
 ipq_nand sbl
 imxtract $imgaddr SSD || exit 1
-nand erase 0x00660000 0x00120000 || exit 1
-nand write $fileaddr 0x00660000 0x00120000 || exit 1
+nand erase 0x00600000 0x00120000 || exit 1
+nand write $fileaddr 0x00600000 0x00120000 || exit 1
 
 # TZ
 ipq_nand sbl
 imxtract $imgaddr TZ || exit 1
-nand erase 0x00780000 0x00280000 || exit 1
-nand write $fileaddr 0x00780000 0x00280000 || exit 1
+nand erase 0x00720000 0x00280000 || exit 1
+nand write $fileaddr 0x00720000 0x00280000 || exit 1
 
 # RPM
 ipq_nand sbl
 imxtract $imgaddr RPM || exit 1
-nand erase 0x00a00000 0x00280000 || exit 1
-nand write $fileaddr 0x00a00000 0x00280000 || exit 1
+nand erase 0x009a0000 0x00280000 || exit 1
+nand write $fileaddr 0x009a0000 0x00280000 || exit 1
 
 # APSSBL
 ipq_nand sbl
 imxtract $imgaddr APSSBL || exit 1
-nand erase 0x00c80000 0x00500000 || exit 1
-nand write $fileaddr 0x00c80000 0x00500000 || exit 1
+nand erase 0x00c20000 0x00500000 || exit 1
+nand write $fileaddr 0x00c20000 0x00500000 || exit 1
 
 # APSS
 ipq_nand linux
