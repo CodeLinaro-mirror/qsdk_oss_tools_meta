@@ -1,0 +1,140 @@
+/dts-v1/;
+
+/ {
+	description = "AP148 IPQ806x NAND";
+
+	images {
+
+		SCRIPT {
+			description = "SCRIPT";
+			data = /incbin/("ap148-nor-ipq806x-single.scr");
+			type = "script";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		SBL1 {
+			description = "SBL1";
+			data = /incbin/("nor_sbl1.mbn");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		MIBIB {
+			description = "MIBIB";
+			data = /incbin/("nor-system-partition.bin");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		SBL2 {
+			description = "SBL2";
+			data = /incbin/("nor_sbl2.mbn");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		APSSBL {
+			description = "APSSBL";
+			data = /incbin/("openwrt-ipq806x-u-boot.mbn");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		DDRCONFIG {
+			description = "DDRCONFIG";
+			data = /incbin/("AP148-cdt.mbn");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		SSD {
+			description = "SSD";
+			data = /incbin/("ssd.mbn");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		TZ {
+			description = "TZ";
+			data = /incbin/("tz.mbn");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		RPM {
+			description = "RPM";
+			data = /incbin/("rpm.mbn");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		APSS {
+			description = "APSS";
+			data = /incbin/("openwrt-ipq806x-qcom-ipq8064-ap148-fit-uImage.itb");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+
+		rootfs {
+			description = "rootfs";
+			data = /incbin/("openwrt-ipq806x-jffs2-64k-root.img");
+			type = "firmware";
+			arch = "arm";
+			compression = "none";
+
+			hash@1 {
+				algo = "crc32";
+			};
+		};
+	};
+};
