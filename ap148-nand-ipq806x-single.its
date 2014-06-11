@@ -115,7 +115,7 @@
 
 		APSS {
 			description = "APSS";
-			data = /incbin/("openwrt-ipq806x-qcom-ipq8064-ap148-fit-uImage.itb");
+			data = /incbin/("openwrt-ipq806x-qcom-ipq8064-ap148-fit-uImage-initramfs.itb");
 			type = "firmware";
 			arch = "arm";
 			compression = "none";
