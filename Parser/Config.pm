@@ -9,7 +9,7 @@ sub new($) {
 
     my $ref = XMLin($file,
                     ForceArray => [ 'partition' ],
-                    KeyAttr => { partition => "name" });
+                    KeyAttr => { });
 
     return bless $ref, $class;
 }
@@ -23,7 +23,11 @@ sub get_output_filename() {
 
 sub get_partitions_list() {
     my $self = shift;
-    return keys($self->{partition});
+    my @list;
+    foreach (@{$self->{partition}}) {
+        push (@list, $_->{name});
+    }
+    return @list;
 }
 
 1;
