@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config name="AP148 NOR IPQ806x" flash_size="32M" sector_size="64K">
+    <partition name="0:SBL1" file="nor_sbl1.mbn"/>
+    <partition name="0:MIBIB" file="nor-system-partition.bin"/>
+    <partition name="0:SBL2" file="nor_sbl2.mbn"/>
+    <partition name="0:DDRCONFIG" file="AP148-cdt.mbn"/>
+    <partition name="0:SSD" file="ssd.mbn"/>
+    <partition name="0:TZ" file="tz.mbn"/>
+    <partition name="0:RPM" file="rpm.mbn"/>
+    <partition name="0:APPSBL" file="openwrt-ipq806x-u-boot.mbn"/>
+    <partition name="0:HLOS" file="openwrt-ipq806x-qcom-ipq8064-ap148-fit-uImage.itb"/>
+    <partition name="rootfs" file="openwrt-ipq806x-jffs2-64k-root.img"/>
+</config>
