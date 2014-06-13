@@ -24,9 +24,11 @@ sub write_script($$$) {
     my $layout = shift;
     my $cfg = shift;
 
+    my $flash_type = $cfg->{flash_type};
+
     printf $fh ("set imgaddr \${fileaddr}\n");
-    printf $fh ($COMMANDS{$cfg->{flash_type}}->{init}."\n")
-            if exists($COMMANDS{$cfg->{flash_type}}->{init});
+    printf $fh ($COMMANDS{$flash_type}->{init}."\n")
+            if exists($COMMANDS{$flash_type}->{init});
     printf $fh ("\n");
 
     foreach ($cfg->get_partitions_list()) {
@@ -37,15 +39,15 @@ sub write_script($$$) {
 
         printf $fh ("# $_\n");
 
-        printf $fh ($COMMANDS{$cfg->{flash_type}}->{set_layout} . "\n",
+        printf $fh ($COMMANDS{$flash_type}->{set_layout} . "\n",
                     $cfg->get_layout($_))
-                if exists($COMMANDS{$cfg->{flash_type}}->{set_layout});
+                if exists($COMMANDS{$flash_type}->{set_layout});
 
         printf $fh ("imxtract \$imgaddr $_ || exit 1\n");
 
-        printf $fh ($COMMANDS{$cfg->{flash_type}}->{erase} . " || exit 1\n",
+        printf $fh ($COMMANDS{$flash_type}->{erase} . " || exit 1\n",
                     $offset, $size);
-        printf $fh ($COMMANDS{$cfg->{flash_type}}->{write} . " || exit 1\n",
+        printf $fh ($COMMANDS{$flash_type}->{write} . " || exit 1\n",
                     $offset, $size);
 
         printf $fh ("\n");
