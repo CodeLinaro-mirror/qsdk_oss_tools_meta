@@ -62,6 +62,7 @@ sub _get_size($) {
 
     my $size = 0;
 
+    # Base size calculation
     if (exists($part_ref->{size_block})) {
         $self->_check_sector_size();
         $size = $part_ref->{size_block}->{content} * $self->{sector_size};
@@ -73,6 +74,18 @@ sub _get_size($) {
             $size = $self->{flash_size} - $self->_get_offset($part_id);
         } else {
             $size = $part_ref->{size_kb}->{content} * 1024;
+        }
+    }
+
+    # Padding calculation
+    if (exists($part_ref->{pad_block})) {
+        $self->_check_sector_size();
+        $size += $part_ref->{pad_block}->{content} * $self->{sector_size};
+    } elsif (exists($part_ref->{pad_kb})) {
+        # if size is set to 0xFFFFFFFF, it was already taken care of above,
+        # so we'll just ignore this case here
+        if ($part_ref->{size_kb}->{content} ne "0xFFFFFFFF") {
+            $size += $part_ref->{pad_kb}->{content} * 1024;
         }
     }
 
