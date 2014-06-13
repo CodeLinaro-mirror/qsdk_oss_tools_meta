@@ -12,6 +12,8 @@ sub new($) {
                     ForceArray => [ 'partition' ],
                     KeyAttr => { });
 
+    $ref->{filename} = $file;
+
     return bless $ref, $class;
 }
 
@@ -49,7 +51,7 @@ sub _get_part_id($) {
         }
         $cur_id++;
     }
-    print "Partition \"$name\" not found\n";
+    die "Partition \"$name\" not found in $self->{filename}\n";
     return undef;
 }
 
