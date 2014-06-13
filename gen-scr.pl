@@ -9,13 +9,13 @@ my %CMDLINE_OPTS;
 my %COMMANDS = (
     nor => {
         init => "sf probe",
-        erase => "sf erase 0x%08x +0x%08x",
-	write => "sf write \$fileaddr 0x%08x 0x%08x",
+        erase => "sf erase %s +%s",
+	write => "sf write \$fileaddr %s %s",
     },
     nand => {
         set_layout => "ipq_nand %s",
-        erase => "nand erase 0x%08x 0x%08x",
-        write => "nand write \$fileaddr 0x%08x 0x%08x",
+        erase => "nand erase %s %s",
+        write => "nand write \$fileaddr %s %s",
     },
 );
 
@@ -30,6 +30,11 @@ sub write_script($$$) {
     printf $fh ("\n");
 
     foreach ($cfg->get_partitions_list()) {
+        my $offset = sprintf ("0x%08x",$layout->get_offset($_));
+        my $size = $layout->is_fixed_size($_)
+                   ? sprintf ("0x%08x", $layout->get_size($_))
+                   : '$filesize';
+
         printf $fh ("# $_\n");
 
         printf $fh ($COMMANDS{$cfg->{flash_type}}->{set_layout} . "\n",
@@ -39,9 +44,9 @@ sub write_script($$$) {
         printf $fh ("imxtract \$imgaddr $_ || exit 1\n");
 
         printf $fh ($COMMANDS{$cfg->{flash_type}}->{erase} . " || exit 1\n",
-                    $layout->get_offset($_), $layout->get_size($_));
+                    $offset, $size);
         printf $fh ($COMMANDS{$cfg->{flash_type}}->{write} . " || exit 1\n",
-                    $layout->get_offset($_), $layout->get_size($_));
+                    $offset, $size);
 
         printf $fh ("\n");
     }

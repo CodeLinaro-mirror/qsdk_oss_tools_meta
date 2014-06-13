@@ -67,13 +67,11 @@ sub _get_size($) {
         $self->_check_sector_size();
         $size = $part_ref->{size_block}->{content} * $self->{sector_size};
     } elsif (exists($part_ref->{size_kb})) {
-        # if size is set to 0xFFFFFFFF, this partition uses all space
-        # left on the device
-        if ($part_ref->{size_kb}->{content} eq "0xFFFFFFFF") {
+        if ($self->_is_fixed_size($part_id)) {
+            $size = $part_ref->{size_kb}->{content} * 1024;
+        } else {
             $self->_check_flash_size();
             $size = $self->{flash_size} - $self->_get_offset($part_id);
-        } else {
-            $size = $part_ref->{size_kb}->{content} * 1024;
         }
     }
 
@@ -84,7 +82,7 @@ sub _get_size($) {
     } elsif (exists($part_ref->{pad_kb})) {
         # if size is set to 0xFFFFFFFF, it was already taken care of above,
         # so we'll just ignore this case here
-        if ($part_ref->{size_kb}->{content} ne "0xFFFFFFFF") {
+        if ($self->_is_fixed_size($part_id)) {
             $size += $part_ref->{pad_kb}->{content} * 1024;
         }
     }
@@ -108,6 +106,14 @@ sub _round_up($) {
     $self->_check_sector_size();
     my $nr_sectors = int((($size - 1) / $self->{sector_size})) + 1;
     return $nr_sectors * $self->{sector_size};
+}
+
+sub _is_fixed_size($) {
+    my $self = shift;
+    my $id = shift;
+    my $part_ref = $self->{partitions}[$id];
+    return 1 if !exists($part_ref->{size_kb});
+    return ($part_ref->{size_kb}->{content} ne "0xFFFFFFFF");
 }
 
 ###############################################################################
@@ -138,6 +144,12 @@ sub exists($) {
 
     return 1 if defined($self->_get_part_id($name));
     return 0;
+}
+
+sub is_fixed_size($) {
+    my $self = shift;
+    my $name = shift;
+    return $self->_is_fixed_size($self->_get_part_id($name));
 }
 
 sub get_size($) {
