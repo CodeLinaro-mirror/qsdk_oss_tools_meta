@@ -60,7 +60,7 @@ sub process_config() {
     my $cfg = Parser::Config->new($CMDLINE_OPTS{config});
     my $layout = Parser::Layout->new($CMDLINE_OPTS{layout});
     my $out = exists($CMDLINE_OPTS{out}) ?
-                $CMDLINE_OPTS{out} : $cfg->get_output_filename();
+                $CMDLINE_OPTS{out} : $cfg->get_output_filename().".scr";
 
     $layout->set_sector_size($cfg->{sector_size});
     $layout->set_flash_size($cfg->{flash_size});

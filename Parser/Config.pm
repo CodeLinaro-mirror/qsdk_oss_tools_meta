@@ -43,7 +43,7 @@ sub get_output_filename() {
     my $self = shift;
     my $name = $self->{name};
     $name =~ s/ /-/g;
-    return lc $name.".scr";
+    return lc $name;
 }
 
 sub get_partitions_list() {
