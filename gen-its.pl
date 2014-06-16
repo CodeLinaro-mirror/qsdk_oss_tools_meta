@@ -51,13 +51,13 @@ sub dts($) {
     foreach ($cfg->get_partitions_list()) {
         $images .= image($_, $cfg->get_filename($_), "firmware");
     }
-    return sprintf($DTS_TEMPLATE, $cfg->get_output_filename(), $images);
+    return sprintf($DTS_TEMPLATE, $cfg->get_description(), $images);
 }
 
 sub process_config() {
     my $cfg = Parser::Config->new($CMDLINE_OPTS{config});
     my $out = exists($CMDLINE_OPTS{out}) ?
-                $CMDLINE_OPTS{out} : $cfg->get_output_filename() . ".its";
+                $CMDLINE_OPTS{out} : $cfg->get_description() . ".its";
 
     open (my $fh, '>', $out) or die ("Can't open out.scr\n");
     printf $fh (dts($cfg));

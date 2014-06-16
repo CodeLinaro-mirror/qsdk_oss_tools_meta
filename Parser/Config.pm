@@ -39,9 +39,9 @@ sub _get_part_id($) {
 # Public functions                                                            #
 ###############################################################################
 
-sub get_output_filename() {
+sub get_description() {
     my $self = shift;
-    my $name = $self->{name};
+    my $name = $self->{desc};
     $name =~ s/ /-/g;
     return lc $name;
 }

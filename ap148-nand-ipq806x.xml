@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<config name="AP148 NOR IPQ806x" flash_size="256M" sector_size="128K" flash_type="nand">
+<config desc="AP148 NOR IPQ806x" flash_size="256M" sector_size="128K" flash_type="nand">
     <partition name="0:SBL1" file="nor_sbl1.mbn" layout="sbl"/>
     <partition name="0:MIBIB" file="nor-system-partition.bin" layout="sbl"/>
     <partition name="0:SBL2" file="nor_sbl2.mbn" layout="sbl"/>
