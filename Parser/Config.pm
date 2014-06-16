@@ -62,4 +62,11 @@ sub get_layout() {
     return $self->{partition}[$self->_get_part_id($name)]->{layout};
 }
 
+sub get_filename($) {
+    my $self = shift;
+    my $name = shift;
+
+    return $self->{partition}[$self->_get_part_id($name)]->{file};
+}
+
 1;
