@@ -38,7 +38,9 @@ sub _get_part_id($) {
     my $name = shift;
 
     for (my $id = 0; $id < @{$self->{partitions}}; $id++) {
-        if ($name eq $self->{partitions}[$id]->{name}->{content}) {
+        # We want to match on both 0:PARTNAME and just PARTNAME as it's likely
+        # that the 0: will be omitted, as it doesn't work in the DTS
+        if ($self->{partitions}[$id]->{name}->{content} =~ /(\d:)?$name/) {
             return $id;
         }
     }
