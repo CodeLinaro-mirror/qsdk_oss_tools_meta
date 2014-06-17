@@ -33,13 +33,6 @@ sub _check_flash_size() {
         if (!exists($self->{flash_size}));
 }
 
-sub _check_if_exists() {
-    my $self = shift;
-    my $name = shift;
-    die "Error: partition $name does not exist"
-        if (!$self->exists($name));
-}
-
 sub _get_part_id($) {
     my $self = shift;
     my $name = shift;
