@@ -37,15 +37,12 @@ sub _get_part_id($) {
     my $self = shift;
     my $name = shift;
 
-    my $cur_id = 0;
-    foreach(@{$self->{partitions}}) {
-        if ($name eq $self->{partitions}[$cur_id]->{name}->{content}) {
-            return $cur_id;
+    for (my $id = 0; $id < @{$self->{partitions}}; $id++) {
+        if ($name eq $self->{partitions}[$id]->{name}->{content}) {
+            return $id;
         }
-        $cur_id++;
     }
     die "Partition \"$name\" not found in $self->{filename}\n";
-    return undef;
 }
 
 sub _get_size($) {
