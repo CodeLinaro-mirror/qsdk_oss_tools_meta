@@ -72,7 +72,6 @@ sub process_config() {
 sub parse_options() {
     while (my $arg = shift @ARGV) {
         $arg =~ /-c/ and $CMDLINE_OPTS{config} = shift @ARGV;
-        $arg =~ /-l/ and $CMDLINE_OPTS{layout} = shift @ARGV;
         $arg =~ /-o/ and $CMDLINE_OPTS{out} = shift @ARGV;
     }
 
