@@ -58,10 +58,10 @@ sub write_script($$$) {
 
 sub process_config() {
     my $cfg = Parser::Config->new($CMDLINE_OPTS{config});
-    my $layout = Parser::Layout->new($CMDLINE_OPTS{layout});
     my $out = exists($CMDLINE_OPTS{out}) ?
                 $CMDLINE_OPTS{out} : $cfg->get_description().".scr";
 
+    my $layout = Parser::Layout->new($cfg->{partition_layout});
     $layout->set_sector_size($cfg->{sector_size});
     $layout->set_flash_size($cfg->{flash_size});
     open (my $fh, '>', $out) or die ("Can't open out.scr\n");
@@ -78,8 +78,6 @@ sub parse_options() {
 
     exists($CMDLINE_OPTS{config})
         or die "Please specify a config file using \"-c config.xml\"";
-    exists($CMDLINE_OPTS{layout})
-        or die "Please specify a layout file using \"-l layout.xml\"";
 }
 
 parse_options();

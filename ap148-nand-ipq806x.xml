@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<config desc="AP148 NAND IPQ806x" flash_size="256M" sector_size="128K" flash_type="nand">
+<config desc="AP148 NAND IPQ806x"
+    flash_size="256M"
+    sector_size="128K"
+    flash_type="nand"
+    partition_layout="nand-partition.xml">
     <partition name="SBL1" file="nor_sbl1.mbn" layout="sbl"/>
     <partition name="MIBIB" file="nor-system-partition.bin" layout="sbl"/>
     <partition name="SBL2" file="nor_sbl2.mbn" layout="sbl"/>
