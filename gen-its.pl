@@ -49,7 +49,8 @@ sub dts($) {
         if (exists($CMDLINE_OPTS{script}));
 
     foreach ($cfg->get_partitions_list()) {
-        $images .= image($_, $cfg->get_filename($_), "firmware");
+        $images .= image($_, $CMDLINE_OPTS{imagedir}."/".$cfg->get_filename($_),
+                         "firmware");
     }
     return sprintf($DTS_TEMPLATE, $cfg->get_description(), $images);
 }
@@ -68,8 +69,11 @@ sub parse_options() {
     while (my $arg = shift @ARGV) {
         $arg =~ /-s/ and $CMDLINE_OPTS{script} = shift @ARGV;
         $arg =~ /-c/ and $CMDLINE_OPTS{config} = shift @ARGV;
+        $arg =~ /-i/ and $CMDLINE_OPTS{imagedir} = shift @ARGV;
         $arg =~ /-o/ and $CMDLINE_OPTS{out} = shift @ARGV;
     }
+
+    exists($CMDLINE_OPTS{imagedir}) or $CMDLINE_OPTS{imagedir} = ".";
 
     exists($CMDLINE_OPTS{config})
         or die "Please specify a config file using \"-c config.xml\"";
