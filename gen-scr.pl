@@ -61,7 +61,8 @@ sub process_config() {
     my $out = exists($CMDLINE_OPTS{out}) ?
                 $CMDLINE_OPTS{out} : $cfg->get_description().".scr";
 
-    my $layout = Parser::Layout->new($cfg->{partition_layout});
+    my $layout = Parser::Layout->new($CMDLINE_OPTS{partdir}."/"
+                                     .$cfg->{partition_layout});
     $layout->set_sector_size($cfg->{sector_size});
     $layout->set_flash_size($cfg->{flash_size});
     open (my $fh, '>', $out) or die ("Can't open out.scr\n");
@@ -72,8 +73,11 @@ sub process_config() {
 sub parse_options() {
     while (my $arg = shift @ARGV) {
         $arg =~ /-c/ and $CMDLINE_OPTS{config} = shift @ARGV;
+        $arg =~ /-p/ and $CMDLINE_OPTS{partdir} = shift @ARGV;
         $arg =~ /-o/ and $CMDLINE_OPTS{out} = shift @ARGV;
     }
+
+    exists($CMDLINE_OPTS{partdir}) or $CMDLINE_OPTS{partdir} = ".";
 
     exists($CMDLINE_OPTS{config})
         or die "Please specify a config file using \"-c config.xml\"";
