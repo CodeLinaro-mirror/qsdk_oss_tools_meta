@@ -7,6 +7,7 @@
     <partition name="SBL1" file="nor_sbl1.mbn"/>
     <partition name="MIBIB" file="nor-system-partition.bin"/>
     <partition name="SBL2" file="nor_sbl2.mbn"/>
+    <partition name="DDR" file="ddr.mbn"/>
     <partition name="DDRCONFIG" file="AP148-cdt.mbn"/>
     <partition name="SSD" file="ssd.mbn"/>
     <partition name="TZ" file="tz.mbn"/>
