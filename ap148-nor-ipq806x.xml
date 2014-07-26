@@ -14,5 +14,5 @@
     <partition name="RPM" file="rpm.mbn"/>
     <partition name="APPSBL" file="openwrt-ipq806x-u-boot.mbn"/>
     <partition name="HLOS" file="openwrt-ipq806x-qcom-ipq8064-ap148-fit-uImage.itb"/>
-    <partition name="rootfs" file="openwrt-ipq806x-jffs2-64k-root.img"/>
+    <partition name="rootfs" file="openwrt-ipq806x-squashfs-root.img"/>
 </config>
