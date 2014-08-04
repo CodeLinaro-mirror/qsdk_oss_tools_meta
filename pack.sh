@@ -44,6 +44,9 @@ for file in ${PLATFORMS}; do
 	./gen-its.pl -c ${file} -i ${IMAGE_DIR} -s ${IMAGE_DIR}/${file/.xml/-single.scr} \
 		-o ${file/.xml/-single.its} || exit 1
 
+	./gen-binaryblob.py  -i ${IMAGE_DIR} -x ${file} \
+                -o ${file/.xml/-bootbloc.bin} || exit 1
+
 	mkimage -f ${file/.xml/-single.its} \
 		${DEST_DIR}/${file/.xml/-single.img} || exit 1
 done
