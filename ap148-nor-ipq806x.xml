@@ -4,14 +4,14 @@
     sector_size="64K"
     flash_type="nor"
     partition_layout="nor-partition.xml">
-    <partition name="SBL1" file="nor_sbl1.mbn"/>
-    <partition name="MIBIB" file="nor-system-partition.bin"/>
-    <partition name="SBL2" file="nor_sbl2.mbn"/>
-    <partition name="DDR" file="ddr.mbn"/>
-    <partition name="DDRCONFIG" file="AP148-cdt.mbn"/>
-    <partition name="SSD" file="ssd.mbn"/>
-    <partition name="TZ" file="tz.mbn"/>
-    <partition name="RPM" file="rpm.mbn"/>
+    <partition name="SBL1" file="nor_sbl1.mbn" boot="1"/>
+    <partition name="MIBIB" file="nor-system-partition.bin" boot="1"/>
+    <partition name="SBL2" file="nor_sbl2.mbn" boot="1"/>
+    <partition name="DDR" file="ddr.mbn" boot="1"/>
+    <partition name="DDRCONFIG" file="AP148-cdt.mbn" boot="1"/>
+    <partition name="SSD" file="ssd.mbn" boot="1"/>
+    <partition name="TZ" file="tz.mbn" boot="1"/>
+    <partition name="RPM" file="rpm.mbn" boot="1"/>
     <partition name="APPSBL" file="openwrt-ipq806x-u-boot.mbn"/>
     <partition name="HLOS" file="openwrt-ipq806x-qcom-ipq8064-ap148-fit-uImage.itb"/>
     <partition name="rootfs" file="openwrt-ipq806x-squashfs-root.img"/>

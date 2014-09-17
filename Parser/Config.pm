@@ -68,5 +68,10 @@ sub get_filename($) {
 
     return $self->{partition}[$self->_get_part_id($name)]->{file};
 }
+sub is_boot($) {
+    my $self = shift;
+    my $name = shift;
+    return exists($self->{partition}[$self->_get_part_id($name)]->{boot});
+}
 
 1;
