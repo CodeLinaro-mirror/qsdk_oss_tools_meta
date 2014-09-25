@@ -45,7 +45,7 @@ for file in ${PLATFORMS}; do
 		-o ${file/.xml/-single.its} || exit 1
 
 	./gen-bootblob.pl -p ${PART_DIR} -i ${IMAGE_DIR} -c ${file} \
-                -o ${file/.xml/-bootbloc.bin} || exit 1
+                -o ${file/.xml/-bootblob.bin} || exit 1
 
 	mkimage -f ${file/.xml/-single.its} \
 		${DEST_DIR}/${file/.xml/-single.img} || exit 1
