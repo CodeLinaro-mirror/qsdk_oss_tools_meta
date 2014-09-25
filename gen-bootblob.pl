@@ -16,6 +16,9 @@ sub pad($$) {
         printf("Pad %s (0x%x)\n", $file_name, $pad_size);
     }
 
+    # If $pad_size is null, we have nothing to pad. So we'll return right away.
+    return if ($pad_size == 0);
+
     open(FH,">>",$file_name) || die "Can't open file $file_name\n";
     binmode(FH);
 
@@ -57,6 +60,9 @@ sub dd($$$$$) {
 
     close(INF);
     close(OUTF);
+
+    # Pad until the end of $size
+    pad($outf, $size - -s $inf);
 }
 
 sub process_config() {
@@ -81,13 +87,6 @@ sub process_config() {
 
         dd($CMDLINE_OPTS{imagedir}."/".$in, $out, $offset, $size,
            $layout->{sector_size});
-
-        # Align the new file on a sector size, if necessary
-        my $file_size = -s $out;
-        my $block_size = $layout->{sector_size};
-        if ($file_size % $block_size != 0) {
-            pad($out, $block_size - ($file_size % $block_size));
-        }
     }
 }
 
