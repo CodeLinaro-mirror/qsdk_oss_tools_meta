@@ -56,7 +56,7 @@ build_itb()
 	gzip -9 -c openwrt-ipq806x-vmlinux.bin > Image.gz
 	mkimage -f $ITS -D "-I dts -O dtb -S $FIT_MAX_SIZE" $ITB.itb
 
-	./ubinize -m 2048 -p 128KiB -o root.ubi ubi-ipq806x-ap-akxx.cfg
+	ubinize -m 2048 -p 128KiB -o root.ubi ubi-ipq806x-ap-akxx.cfg
 
         dd if=root.ubi of=ipq806x-ubi-root.img bs=2k conv=sync
 
