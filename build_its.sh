@@ -20,6 +20,7 @@ ITS="qca_ipq806x_ap.akxx.its";
 # size of HLOS partition
 FIT_MAX_SIZE="4194304";
 ITB="qca_ipq806x_ap.akxx";
+IPQ_DIR=$PWD/ipq
 
 DTB_STR="qcom-ipq8064-ap148 \
 	qcom-ipq8064-v2.0-ap148 \
@@ -50,15 +51,15 @@ build_itb()
 {
 	for dtb in $DTB_STR
 	do
-		gzip -9 -c $dtb.dtb > $dtb.dtb.gz
+		gzip -9 -c $IPQ_DIR/$dtb.dtb >  $IPQ_DIR/$dtb.dtb.gz
 	done
 
-	gzip -9 -c openwrt-ipq806x-vmlinux.bin > Image.gz
-	mkimage -f $ITS -D "-I dts -O dtb -S $FIT_MAX_SIZE" $ITB.itb
+	gzip -9 -c  $IPQ_DIR/openwrt-ipq806x-vmlinux.bin >  $IPQ_DIR/Image.gz
+	mkimage -f $IPQ_DIR/$ITS -D "-I dts -O dtb -S $FIT_MAX_SIZE" $IPQ_DIR/$ITB.itb
 
-	ubinize -m 2048 -p 128KiB -o root.ubi ubi-ipq806x-ap-akxx.cfg
+	ubinize -m 2048 -p 128KiB -o $IPQ_DIR/root.ubi $IPQ_DIR/ubi-ipq806x-ap-akxx.cfg
 
-        dd if=root.ubi of=ipq806x-ubi-root.img bs=2k conv=sync
+        dd if=$IPQ_DIR/root.ubi of=$IPQ_DIR/ipq806x-ubi-root.img bs=2k conv=sync
 
 }
 build_itb
