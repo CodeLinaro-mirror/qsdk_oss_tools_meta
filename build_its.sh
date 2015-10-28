@@ -18,7 +18,8 @@
 
 ITS="qca_ipq806x_ap.akxx.its";
 # size of HLOS partition
-FIT_MAX_SIZE="4194304";
+# Reducing size of HLOS partition to accomodate MBN header size as well in case of signed image
+FIT_MAX_SIZE="4063232";
 ITB="qca_ipq806x_ap.akxx";
 IPQ_DIR=$PWD/ipq
 
