@@ -46,7 +46,10 @@ DTB_STR="qcom-ipq8064-ap148 \
 	qcom-ipq8064-v3.0-ap145_1xx \
 	qcom-ipq8064-db149 \
 	qcom-ipq8064-v2.0-db149 \
-	qcom-ipq8064-v3.0-db149"
+	qcom-ipq8064-v3.0-db149 \
+	qcom-ipq8064-ap148_1xx \
+	qcom-ipq8064-v2.0-ap148_1xx \
+	qcom-ipq8064-v3.0-ap148_1xx"
 
 build_itb()
 {
