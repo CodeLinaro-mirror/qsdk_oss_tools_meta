@@ -17,17 +17,13 @@
 /dts-v1/;
 
 / {
-	description = "ARM FIT (Flattened Image Tree)";
+	description = "ARM OpenWrt FIT (Flattened Image Tree)";
 	#address-cells = <1>;
-
-	image-info {
-		type="multiplatform";
-	};
 
 	images {
 		kernel@1 {
-			description = "ARM Linux-3.14.43";
-			data = /incbin/("Image.gz");
+			description = "ARM OpenWrt Linux-4.4.14";
+			data = /incbin/("Image.gz"));
 			type = "kernel";
 			arch = "arm";
 			os = "linux";
@@ -42,13 +38,13 @@
 			};
 		};
 
+
 		fdt@1 {
-			description = "ARM qcom_ipq806x_ap.akxx device tree blob";
+			description = "ARM OpenWrt qcom-ipq8064-ap148 device tree blob";
 			data = /incbin/("qcom-ipq8064-ap148.dtb.gz");
 			type = "flat_dt";
 			arch = "arm";
 			compression = "gzip";
-			load = <0x43F00000>;
 			hash@1 {
 				algo = "crc32";
 			};
@@ -58,13 +54,12 @@
 		};
 
 
-
 	};
 
 	configurations {
-		default = "config@4704_1";
+		default = "config@1";
 
-		config@4704_1 {
+		config@1 {
 			description = "qcom-ipq8064-ap148";
 			kernel = "kernel@1";
 			fdt = "fdt@1";
