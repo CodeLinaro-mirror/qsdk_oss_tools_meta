@@ -26,7 +26,7 @@
 
 	images {
 		kernel@1 {
-			description = "ARM Linux-3.14.43";
+			description = "ARM Linux-3.14";
 			data = /incbin/("Image.gz");
 			type = "kernel";
 			arch = "arm";
