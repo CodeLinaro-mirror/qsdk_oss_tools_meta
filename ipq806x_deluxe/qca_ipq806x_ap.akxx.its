@@ -20,10 +20,14 @@
 	description = "ARM OpenWrt FIT (Flattened Image Tree)";
 	#address-cells = <1>;
 
+	image-info {
+		type="multiplatform";
+	};
+
 	images {
 		kernel@1 {
 			description = "ARM OpenWrt Linux-4.4.14";
-			data = /incbin/("Image.gz"));
+			data = /incbin/("Image.gz");
 			type = "kernel";
 			arch = "arm";
 			os = "linux";
