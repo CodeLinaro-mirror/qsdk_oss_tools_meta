@@ -20,7 +20,7 @@ ITS="qca_ipq806x_ap.akxx.its";
 # size of HLOS partition
 # Reducing size of HLOS partition to accomodate MBN header size as well in case of signed image
 FIT_MAX_SIZE="4063232";
-ITB="qca_ipq806x_ap.akxx";
+ITB="openwrt-ipq806x-qcom-ipq806x-akxx-fit-uImage";
 IPQ_DIR=$PWD/ipq
 
 DTB_STR="qcom-ipq8064-ap148"
@@ -37,7 +37,7 @@ build_itb()
 
 	ubinize -m 2048 -p 128KiB -o $IPQ_DIR/root.ubi $IPQ_DIR/ubi-ipq806x-ap-akxx.cfg
 
-        dd if=$IPQ_DIR/root.ubi of=$IPQ_DIR/ipq806x-ubi-root.img bs=2k conv=sync
+        dd if=$IPQ_DIR/root.ubi of=$IPQ_DIR/openwrt-ipq806x-ipq806x-ubi-root.img bs=2k conv=sync
 
 }
 build_itb
