@@ -12,7 +12,7 @@
     <partition name="SSD" file="ssd.mbn" boot="1"/>
     <partition name="TZ" file="tz.mbn" boot="1"/>
     <partition name="RPM" file="rpm.mbn" boot="1"/>
-    <partition name="APPSBL" file="openwrt-ipq806x-u-boot.mbn"/>
-    <partition name="HLOS" file="openwrt-ipq806x-qcom-ipq8064-ap148-fit-uImage.itb"/>
-    <partition name="rootfs" file="openwrt-ipq806x-squashfs-root.img"/>
+    <partition name="APPSBL" file="openwrt-ipq-u-boot.mbn"/>
+    <partition name="HLOS" file="openwrt-ipq-ipq806x-qcom-ipq8064-ap148-fit-uImage.itb"/>
+    <partition name="rootfs" file="openwrt-ipq-ipq806x-squashfs-root.img"/>
 </config>

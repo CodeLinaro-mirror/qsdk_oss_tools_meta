@@ -32,7 +32,7 @@ build_itb()
 		gzip -9 -c $IPQ_DIR/$dtb.dtb >  $IPQ_DIR/$dtb.dtb.gz
 	done
 
-	gzip -9 -c  $IPQ_DIR/openwrt-ipq806x-vmlinux.bin >  $IPQ_DIR/Image.gz
+	gzip -9 -c  $IPQ_DIR/openwrt-ipq-ipq806x-vmlinux.bin >  $IPQ_DIR/Image.gz
 	mkimage -f $IPQ_DIR/$ITS -D "-I dts -O dtb -S $FIT_MAX_SIZE" $IPQ_DIR/$ITB.itb
 
 	ubinize -m 2048 -p 128KiB -o $IPQ_DIR/root.ubi $IPQ_DIR/ubi-ipq806x-ap-akxx.cfg
